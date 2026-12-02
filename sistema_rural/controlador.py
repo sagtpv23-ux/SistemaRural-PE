@@ -43,7 +43,7 @@ class ControladorSistema:
     def registro(self) -> RegistroCentral:
         return self._reg
 
-    # --- pacientes ---------------------------------------------------
+    #pacientes
     def registrar_paciente(self, dni: str, nombres: str, apellidos: str, fecha_texto: str) -> Paciente:
         nacimiento = self._leer_fecha(fecha_texto)
         try:
@@ -84,7 +84,7 @@ class ControladorSistema:
     def opciones_personal(self) -> list:
         return [(f"{p.rol()} - {p.nombre_completo}", p) for p in self._reg.personal]
 
-    # --- personal de salud -------------------------------------------
+    #personal de salud
     def tipos_personal(self):
         return list(TIPOS_PERSONAL)
 
@@ -103,7 +103,7 @@ class ControladorSistema:
     def filas_personal(self):
         return [(p.dni_enmascarado, p.nombre_completo, p.rol(), p.colegiatura) for p in self._reg.personal]
 
-    # --- citas -------------------------------------------------------
+    #citas
     def programar_cita(self, paciente, personal, fecha_texto: str, hora_texto: str, motivo: str):
         if paciente is None or personal is None:
             raise ErrorSistemaRural("Seleccione un paciente y un profesional.")
@@ -142,7 +142,7 @@ class ControladorSistema:
     def eliminar_cita(self, id_cita: int) -> None:
         self._reg.eliminar_cita(id_cita)
 
-    # --- recetas -----------------------------------------------------
+    #recetas
     def preparar_linea_receta(self, nombre, cantidad_texto, indicaciones):
         """Valida una línea de la receta antes de agregarla al borrador: (nombre, cantidad, indicaciones)."""
         if not nombre:
@@ -179,7 +179,7 @@ class ControladorSistema:
                 return [(d.medicamento, d.cantidad, d.indicaciones) for d in r.detalles]
         raise ErrorSistemaRural(f"No existe la receta {id_receta}.")
 
-    # --- inventario --------------------------------------------------
+    #inventario
     @staticmethod
     def _leer_entero(texto, campo, minimo):
         """Convierte un texto en entero validando que sean solo dígitos y esté en rango."""
@@ -216,7 +216,7 @@ class ControladorSistema:
     def reponer(self, nombre, cantidad_texto):
         self._reg.reponer_medicamento(nombre, self._entero_positivo(cantidad_texto))
 
-    # --- reportes y respaldo -----------------------------------------
+    #reportes y respaldo
     def texto_reporte(self) -> str:
         citas, reg = self._reg.citas, self._reg
         criticos = reportes.medicamentos_criticos(reg.inventario)
@@ -241,7 +241,7 @@ class ControladorSistema:
         self._cambios_sin_guardar = False          # los datos ya quedaron respaldados
         return clave.decode()
 
-    # --- datos de demostración (ficticios) -----------------------------
+    #datos de demostración (ficticios)
     def cargar_demo(self) -> None:
         if self._reg.pacientes:
             raise ErrorSistemaRural("Ya hay datos cargados; la demostración solo se carga con el registro vacío.")
@@ -265,3 +265,4 @@ class ControladorSistema:
         self._reg.emitir_receta(pacientes[0], medico, [
             ("Ibuprofeno 400 mg", 6, "1 tableta cada 8 horas por 2 días"),
             ("Paracetamol 500 mg", 3, "1 tableta si hay fiebre")])
+        
