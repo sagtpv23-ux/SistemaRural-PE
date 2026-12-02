@@ -13,7 +13,9 @@ try:
 except ImportError:  # pragma: no cover
     Fernet = None
 
+
 registro_log = logging.getLogger(__name__)
+
 
 
 def leer_sal(entorno=None) -> bytes:
