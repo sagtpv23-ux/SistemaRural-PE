@@ -1,4 +1,3 @@
-RAMA-SAUL
 """Controlador de la interfaz: convierte lo escrito en los formularios en operaciones del dominio.
 
 Separa la lógica del negocio de la ventana: así el código es más fácil de mantener
@@ -267,7 +266,6 @@ class ControladorSistema:
             ("Ibuprofeno 400 mg", 6, "1 tableta cada 8 horas por 2 días"),
             ("Paracetamol 500 mg", 3, "1 tableta si hay fiebre")])
         
-=======
 """Controlador de la interfaz: convierte lo escrito en los formularios en operaciones del dominio.
 Separa la lógica del negocio de la ventana (vista): así el código es más fácil de mantener
 y se puede probar sin abrir la interfaz gráfica. Aquí también se VALIDAN los datos antes
@@ -534,4 +532,3 @@ class ControladorSistema:
         self._reg.emitir_receta(pacientes[0], medico, [
             ("Ibuprofeno 400 mg", 6, "1 tableta cada 8 horas por 2 días"),
             ("Paracetamol 500 mg", 3, "1 tableta si hay fiebre")])
-rama-victor
