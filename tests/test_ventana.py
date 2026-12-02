@@ -1,4 +1,4 @@
-"""Pruebas de la ventana Tkinter."""
+"""este modulo forma parte de las Pruebas de la ventana Tkinter."""
 from datetime import date, timedelta
 from unittest import mock
 
