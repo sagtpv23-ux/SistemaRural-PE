@@ -5,5 +5,5 @@ from sistema_rural.registro import RegistroCentral
 
 @pytest.fixture(autouse=True)
 def registro_limpio():
-    """Cada prueba parte de un registro vacío."""
+    #Reinicia RegistroCentral antes de cada prueba.
     return RegistroCentral.reiniciar()

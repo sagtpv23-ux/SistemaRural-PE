@@ -47,3 +47,7 @@ def test_hash_del_dni_depende_de_la_sal(monkeypatch):
     uno = seguridad.hash_dni("00000002")
     monkeypatch.setattr(seguridad, "_SAL", b"sal-dos")
     assert uno != seguridad.hash_dni("00000002") and len(uno) == 64
+RAMA_HECTOR_LUICHO
+    
+=======
+rama-victor

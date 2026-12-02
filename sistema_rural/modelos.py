@@ -1,4 +1,4 @@
-"""Modelo de dominio (paradigma orientado a objetos).
+"""Modelo de dominio para el paradigma orientado a objetos.
 
 - Encapsulamiento: atributos con guion bajo (_x) y acceso mediante propiedades.
 - Herencia y polimorfismo: PersonalSalud -> Medico / Enfermero (Paciente es una clase independiente).

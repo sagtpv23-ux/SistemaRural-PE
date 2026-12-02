@@ -1,4 +1,4 @@
-"""Protección de datos personales (Ley N.° 29733)."""
+#Protección de datos personales (Ley N.° 29733).
 import hashlib
 import hmac
 import logging
@@ -19,6 +19,9 @@ registro_log = logging.getLogger(__name__)
 
 
 def leer_sal(entorno=None) -> bytes:
+RAMA_HECTOR_LUICHO
+
+=======
     """Obtiene la sal secreta del HMAC desde la variable de entorno SISTEMA_RURAL_SAL.
 
     Si no está configurada se genera una sal aleatoria para esta ejecución: así el código no
@@ -27,6 +30,7 @@ def leer_sal(entorno=None) -> bytes:
     distinta en cada ejecución no rompe nada; si algún día se persistieran los hashes, la sal
     tendría que fijarse con la variable de entorno.
     """
+rama-victor
     entorno = os.environ if entorno is None else entorno
     valor = entorno.get("SISTEMA_RURAL_SAL")
     if valor:
@@ -39,7 +43,7 @@ _SAL = leer_sal()
 
 
 def validar_dni(dni: str) -> str:
-    """Devuelve el DNI si tiene 8 dígitos; si no, lanza DniInvalidoError."""
+    #Devuelve el DNI si tiene 8 dígitos; si no, lanza DniInvalidoError.
     if not isinstance(dni, str) or len(dni) != 8 or not dni.isascii() or not dni.isdigit():
         raise DniInvalidoError("El DNI debe tener exactamente 8 dígitos (solo números).")
     if dni == "00000000":
@@ -48,12 +52,12 @@ def validar_dni(dni: str) -> str:
 
 
 def hash_dni(dni: str) -> str:
-    """HMAC-SHA256 del DNI: sirve para buscar sin almacenar el dato real."""
+    #HMAC-SHA256 del DNI: sirve para buscar sin almacenar el dato real.
     return hmac.new(_SAL, validar_dni(dni).encode(), hashlib.sha256).hexdigest()
 
 
 def enmascarar_dni(dni: str) -> str:
-    """Muestra solo los 4 últimos dígitos"""
+    #Muestra solo los 4 últimos dígitos
     return "****" + validar_dni(dni)[-4:]
 
 
