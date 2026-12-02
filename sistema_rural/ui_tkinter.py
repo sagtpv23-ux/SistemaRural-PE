@@ -568,6 +568,9 @@ def _poner_candado():
         return False
 
 if __name__ == "__main__":
+RAMA-SAUL
+    VentanaPrincipal().mainloop()
+=======
     if not _poner_candado():
         # Si ya hay una ventana, no abre otra, solo avisa
         import tkinter as tk
@@ -578,3 +581,4 @@ if __name__ == "__main__":
         ventana_aviso.destroy()
         sys.exit()
     VentanaPrincipal().mainloop()
+rama-victor
