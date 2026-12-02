@@ -1,8 +1,6 @@
 """Registro central del establecimiento.
-
 Singleton: solo puede existir UN registro en todo el programa. Así todos los módulos
-(consola, interfaz, pruebas) trabajan sobre los mismos datos y no se duplican registros.
-"""
+(consola, interfaz, pruebas) trabajan sobre los mismos datos y no se duplican registros."""
 import json
 from datetime import datetime
 

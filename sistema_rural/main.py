@@ -1,6 +1,5 @@
 """Demostración por consola del módulo (datos ficticios)."""
 from datetime import date, datetime
-
 from .excepciones import ErrorSistemaRural
 from .seguridad import generar_clave
 from .fabricas import PersonalFactory

@@ -1,5 +1,4 @@
 """Controlador de la interfaz: convierte lo escrito en los formularios en operaciones del dominio.
-
 Separa la lógica del negocio de la ventana (vista): así el código es más fácil de mantener
 y se puede probar sin abrir la interfaz gráfica. Aquí también se VALIDAN los datos antes
 de registrarlos (fechas, horas, cantidades), mostrando errores claros al usuario.
@@ -55,14 +54,14 @@ class ControladorSistema:
 
     @staticmethod
     def _leer_fecha(texto):
-        """Convierte 'DD/MM/AAAA' (con ceros, por ejemplo 05/01/2000) en fecha; si no, lanza error."""
+        """Acepta DD/MM/AAAA y AAAA-MM-DD, si no, lanza error."""
         limpio = texto.strip()
-        try:
-            if len(limpio) != 10:
-                raise ValueError
-            return datetime.strptime(limpio, "%d/%m/%Y").date()
-        except ValueError:
-            raise ErrorSistemaRural("La fecha debe tener el formato DD/MM/AAAA (por ejemplo, 05/01/2000).")
+        for formato in ("%d/%m/%Y", "%Y-%m-%d"):
+            try:
+                return datetime.strptime(limpio, formato).date()
+            except ValueError:
+                continue
+        raise ErrorSistemaRural("La fecha debe tener el formato DD/MM/AAAA (por ejemplo, 05/01/2000).")
 
     def filas_pacientes(self, filtro_dni: str = "", con_id: bool = False) -> list:
         """(DNI enmascarado, nombre completo, edad). Con un DNI de 8 dígitos busca solo a ese paciente.

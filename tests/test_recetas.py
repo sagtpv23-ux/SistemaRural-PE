@@ -1,8 +1,6 @@
 """Pruebas de recetas y detalle de receta (RF7)."""
 from datetime import date
-
 import pytest
-
 from sistema_rural import reportes
 from sistema_rural.controlador import ControladorSistema
 from sistema_rural.excepciones import (ErrorSistemaRural, MedicamentoNoEncontradoError, PermisoDenegadoError,
