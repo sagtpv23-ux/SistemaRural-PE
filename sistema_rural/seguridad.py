@@ -17,7 +17,18 @@ registro_log = logging.getLogger(__name__)
 
 
 def leer_sal(entorno=None) -> bytes:
+RAMA_HECTOR_LUICHO
 
+=======
+    """Obtiene la sal secreta del HMAC desde la variable de entorno SISTEMA_RURAL_SAL.
+
+    Si no está configurada se genera una sal aleatoria para esta ejecución: así el código no
+    contiene ningún secreto fijo (con una sal conocida, un DNI de 8 dígitos se podría recuperar
+    probando los 100 millones de combinaciones). Como los datos viven solo en memoria, una sal
+    distinta en cada ejecución no rompe nada; si algún día se persistieran los hashes, la sal
+    tendría que fijarse con la variable de entorno.
+    """
+rama-victor
     entorno = os.environ if entorno is None else entorno
     valor = entorno.get("SISTEMA_RURAL_SAL")
     if valor:
