@@ -1,4 +1,4 @@
-"""Patrón Factory: es una fábrica que crea el objeto correcto según el tipo pedido.
+"""Patrón Factory: es una fábrica que permite crear el objeto correcto según el tipo pedido.
 De esa manera el resto del programa no necesita saber qué clase concreta crear (Medico o Enfermero).
 """
 from .excepciones import TipoPersonalInvalidoError

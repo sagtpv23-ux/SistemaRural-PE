@@ -47,3 +47,4 @@ def test_paciente_valida_fecha_y_diagnostico():
     p = Paciente("00000002", "Ana", "Torres", date(1990, 1, 1))
     with pytest.raises(ValueError):
         p.agregar_diagnostico("  ")
+        
